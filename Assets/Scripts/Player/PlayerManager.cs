@@ -18,7 +18,7 @@ public class PlayerManager : MonoBehaviour
     FollowCam _followCam;
     CaptureClouds _captureClouds;
     PlaneCrosshair _crossHair;
-    
+    UpgradeManager _upgradeManager;
     //Rigidbody _rb;
     public AdvancedPlaneController Plane { get; private set; }
     PlaneInput _planeInput;
@@ -32,6 +32,8 @@ public class PlayerManager : MonoBehaviour
         _gun = GetComponentInChildren<GunItem>();
         Health = GetComponentInChildren<Health>();
         _audioSource = GetComponent<AudioSource>();
+        _upgradeManager = GetComponentInChildren<UpgradeManager>();
+        _upgradeManager.GetUpgradableComponents(gameObject);
 
         _planeGo = Plane.gameObject;
         _planeInput = Plane.Input;
@@ -66,22 +68,19 @@ public class PlayerManager : MonoBehaviour
     private void Update()
     {
         Plane.HandleInput();
-
-        //Update plane crosshair and pass in target to FireGun when it has one
         _crossHair.UpdateCrosshair(_mainCam);
 
         FireGun(_crossHair.GetFireDirection());
        
+        //Maybe update it in the capture clouds class so it can be more easily disabled without causing issues
+        _captureClouds.Capture(Plane.transform.position);
+        Plane.HandleAudio();
 
-            _captureClouds.Capture(Plane.transform.position);
     }
     private void FixedUpdate()
     {
         Plane.ApplyInput();
         _followCam.Follow(_planeGo.transform, Plane.CurrentThrottle);
-
-        //Should handle this with a signal 
-        Plane.HandleAudio();
     }
 
     void OnLevelUp(LevelUpEvent evt)

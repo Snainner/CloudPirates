@@ -1,5 +1,7 @@
 using NaughtyAttributes;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class UpgradeManager : MonoBehaviour
@@ -15,13 +17,6 @@ public class UpgradeManager : MonoBehaviour
     List<(UpgradeData, Component)> _currentPicks = new List<(UpgradeData, Component)> ();
 
     int _selectionCount = UpgradeConstants.UpgradeSelectionCount;
-
-    private void Awake()
-    {
-
-        _upgradables = GetComponents<Upgradable>();
-
-    }
     private void OnEnable()
     {
         EventManager.AddListener<LevelUpEvent>(OnLevelUpEvent);
@@ -32,6 +27,7 @@ public class UpgradeManager : MonoBehaviour
         EventManager.RemoveListener<LevelUpEvent>(OnLevelUpEvent);
         EventManager.RemoveListener<ApplyUpgradeEvent>(OnApplyUpgradeEvent);
     }
+
     private void Start()
     {
         if (_upgradables == null)
@@ -39,12 +35,30 @@ public class UpgradeManager : MonoBehaviour
         else
             _upgradePool = UpgradeFactory.CreateUpgradePool(_upgradables);
     }
+    public Upgradable[] GetUpgradableComponents(GameObject go)
+    {
+        //var upgrades = GetComponents<Upgradable>();
+        //var children = GetComponentsInChildren<Upgradable>();
+        //var final = new Upgradable[upgrades.Length + children.Length];
+
+        //Array.Copy(upgrades, final, upgrades.Length);
+        //Array.Copy(children, 0, final, upgrades.Length, children.Length);
+        _upgradables = go.GetComponentsInChildren<Upgradable>();
+        return _upgradables;
+    }
     [Button]
     void TestLevelUpEvent()
     {
         EventManager.Broadcast(Events.LevelUpEvent);
     }
-
+    [Button]
+    void ShowUpgrades()
+    {
+        string msg = "Upgradables:<br>";
+        foreach (var upgradable in _upgradePool)
+            msg += $"{upgradable.Item1.Name}<br>";
+        Debug.Log(msg);
+    }
     void OnLevelUpEvent(LevelUpEvent e)
     {
         if (UIManager.Instance.IsUpgradeUIActive)

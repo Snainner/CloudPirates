@@ -20,6 +20,11 @@ public class CaptureClouds : Upgradable
     private void Start()
     {
         _cManager = CloudManager.Instance;
+        if (_cManager == null)
+        {
+            this.enabled = false;
+            return;
+        }
         _chunks = _cManager.Chunks;
         _voxelSize = _cManager.VoxelSize;
     }

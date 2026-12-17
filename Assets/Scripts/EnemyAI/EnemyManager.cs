@@ -10,8 +10,8 @@ public class EnemyManager : MonoBehaviour
     List<Enemy> _enemies;
     Vector2Int _enemyCountRange;
     [SerializeField]
-    float _spawnDist = -20f;
-    [SerializeField]
+    float _spawnDist = 20f;
+    [SerializeField]    
     int _spawnPoints = 5;
 
     List<Vector3> _spawns = new List<Vector3>();
@@ -58,7 +58,7 @@ public class EnemyManager : MonoBehaviour
     {
 
         var leftEdge = Camera.main.ViewportToWorldPoint(new Vector2(0, 1));
-        var spawnPoint = leftEdge + (_spawnDist * Vector3.forward);
+        var spawnPoint = leftEdge + (-_spawnDist * Vector3.forward);
         return spawnPoint;
     }
 
