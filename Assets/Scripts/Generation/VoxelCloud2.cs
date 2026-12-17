@@ -1,7 +1,4 @@
-using System.Text.RegularExpressions;
-using Unity.Mathematics;
 using UnityEngine;
-using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class VoxelCloud2 : MonoBehaviour
 {

@@ -8,10 +8,6 @@ public class UpgradeManager : MonoBehaviour
 {
     public int Level;
     
-    //AdvancedPlaneController _plane;
-    //GunItem _gun;
-
-    //UpgradeData[] _upgrades => new UpgradeData[3];
     List<(UpgradeData, Component)> _upgradePool;
     Upgradable[] _upgradables;
     List<(UpgradeData, Component)> _currentPicks = new List<(UpgradeData, Component)> ();
@@ -37,12 +33,6 @@ public class UpgradeManager : MonoBehaviour
     }
     public Upgradable[] GetUpgradableComponents(GameObject go)
     {
-        //var upgrades = GetComponents<Upgradable>();
-        //var children = GetComponentsInChildren<Upgradable>();
-        //var final = new Upgradable[upgrades.Length + children.Length];
-
-        //Array.Copy(upgrades, final, upgrades.Length);
-        //Array.Copy(children, 0, final, upgrades.Length, children.Length);
         _upgradables = go.GetComponentsInChildren<Upgradable>();
         return _upgradables;
     }

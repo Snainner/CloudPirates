@@ -7,7 +7,10 @@ public static class Events
     public static GameEvent PlayerSightedEvent = new PlayerSightedEvent();
     public static GameEvent LevelUpEvent = new LevelUpEvent();
     public static GameEvent ApplyUpgradeEvent = new ApplyUpgradeEvent();
+    public static GameEvent ErrorWindowEvent = new ErrorWindowEvent();
 }
+
+public class ErrorWindowEvent : GameEvent { }
 
 //Triggered each time a voxel gets captured
 public class CaptureEvent : GameEvent

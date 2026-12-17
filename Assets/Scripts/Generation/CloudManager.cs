@@ -70,7 +70,7 @@ public class CloudManager : MonoBehaviour
     {
         //_player = GameManager.Instance.Player.transform;
         SpawnClouds();
-        StartCoroutine(FlushQueueRoutine(1000));
+        StartCoroutine(FlushQueueRoutine());
     }
     private void Update()
     {

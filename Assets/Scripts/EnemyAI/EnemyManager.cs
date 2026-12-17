@@ -17,10 +17,19 @@ public class EnemyManager : MonoBehaviour
     List<Vector3> _spawns = new List<Vector3>();
 
     EnemyPool _pool;
-    //Set an enemy timer
-    //After timer runs out 
+    int _playerLevel;
+    void OnLevelUp(LevelUpEvent e) =>  _playerLevel = e.Level;  
 
-    //Ch
+    private void OnEnable()
+    {
+        EventManager.AddListener<LevelUpEvent>(OnLevelUp);
+    }
+
+    private void OnDisable()
+    {
+        EventManager.RemoveListener<LevelUpEvent>(OnLevelUp);
+    }
+
     private void Awake()
     {
         _pool = CreatePool();
@@ -38,6 +47,14 @@ public class EnemyManager : MonoBehaviour
         return pool;
     }
 
+    public void SpawnWave()
+    {
+        for (int i = 0; i < _spawnPoints; i++)
+        {
+            var spawn = GetSpawnLocation();
+            _pool.SpawnEnemy(spawn, Quaternion.identity);
+        }
+    }
     [Button]
     public void Spawn()
     {
@@ -46,20 +63,33 @@ public class EnemyManager : MonoBehaviour
         //Instantiate(_enemyPrefab,spawn, Quaternion.identity);
     }
 
+    [Button]
     void ShowSpawnPoint()
     {
         _spawns.Clear();
         for (int i = 0; i < _spawnPoints; i++)
         {
             _spawns.Add(GetSpawnLocation());
+            Debug.Log($"EnemyManager: SpawnPos: {_spawns[i]}");
         }
     }
     Vector3 GetSpawnLocation()
     {
 
-        var leftEdge = Camera.main.ViewportToWorldPoint(new Vector2(0, 1));
-        var spawnPoint = leftEdge + (-_spawnDist * Vector3.forward);
+        Vector3 bottomRight = Camera.main.ViewportToWorldPoint(new Vector3(0, 1, -_spawnDist));
+        Vector3 topLeft = Camera.main.ViewportToWorldPoint(new Vector3(1, 0, -_spawnDist));
+        //Vector3 spawnPoint = RandomVectorPos(bottomRight, topLeft) + (_spawnDist * Vector3.back);
+        Vector3 spawnPoint = RandomVectorPos(bottomRight, topLeft);
         return spawnPoint;
+    }
+
+    Vector3 RandomVectorPos(Vector3 minVector,  Vector3 maxVector)
+    {
+        Vector3 randomPos = new Vector3(
+            Random.Range(minVector.x, maxVector.x),
+            Random.Range(minVector.y, maxVector.y),
+            Random.Range(minVector.z, maxVector.z));
+        return randomPos;
     }
 
     private void OnDrawGizmos()

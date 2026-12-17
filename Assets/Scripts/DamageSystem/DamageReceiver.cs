@@ -30,6 +30,6 @@ public class DamageReceiver : MonoBehaviour, IDamagable
 
         OnDamage?.Invoke(damage);
         _health.ApplyDamage(damage.Amount);
-        Debug.Log("DamageReceiver: Damage Taken");
+        //Debug.Log("DamageReceiver: Damage Taken");
     }
 }

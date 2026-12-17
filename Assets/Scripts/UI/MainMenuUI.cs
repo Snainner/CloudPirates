@@ -1,5 +1,4 @@
 using NaughtyAttributes;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,22 +20,19 @@ public class MainMenuUI : MonoBehaviour
     GameObject _CreditsPanel;
     [SerializeField]
     Button _creditsButton;
-    private void Awake()
-    {
-        _player = GameObject.FindWithTag("Player");
-        _playPanel.SetActive(false);
 
-        _rect = gameObject.GetComponent<RectTransform>();
-    }
+    ErrorSpawner _spawner;
     private void OnEnable()
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        
+
 
         _playButton.onClick.AddListener(PlayBtn);
         _creditsButton.onClick.AddListener(CreditBtn);
-        _player.gameObject.SetActive(false);
+        //_player.SetActive(false);
+        PlayIntro();
+
     }
     private void OnDisable()
     {
@@ -45,10 +41,38 @@ public class MainMenuUI : MonoBehaviour
         Cursor.visible = false;
         _playButton.onClick.RemoveListener(PlayBtn);
         _creditsButton.onClick.RemoveListener(CreditBtn);
-        _player.gameObject.SetActive(true);
+        //_player.SetActive(true);
 
     }
 
+    private void Awake()
+    {
+        //_player = GameManager.Instance.Player.gameObject;
+        _playPanel.SetActive(false);
+        _spawner = GetComponent<ErrorSpawner>();
+        _rect = gameObject.GetComponent<RectTransform>();
+    }
+
+    async void PlayIntro()
+    {
+        await TryStartIntro();
+    }
+
+    async Awaitable TryStartIntro()
+    {
+        await Awaitable.EndOfFrameAsync();
+        if (_spawner != null)
+        {
+            await ErrorIntro();
+            _playPanel.SetActive(true);
+        }
+        else
+        {
+            await Awaitable.WaitForSecondsAsync(.1f);
+            await ErrorIntro();
+            _playPanel.SetActive(true);
+        }
+    }
     void PlayBtn()
     {
         gameObject.SetActive(false);
@@ -64,9 +88,10 @@ public class MainMenuUI : MonoBehaviour
        
     }
     [Button]
-    async Task ErrorIntro()
+    async Awaitable ErrorIntro()
     {
-        await _errorSpawner.SpawnWindowsAsync(1f, 20f, _rect, true);
+        await _errorSpawner.SpawnWindowsAsync(.3f, 5f, _rect, true);
+        await Awaitable.WaitForSecondsAsync(.1f);
         _playPanel.SetActive(true);
     }
 }

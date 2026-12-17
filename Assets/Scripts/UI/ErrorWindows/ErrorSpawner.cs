@@ -1,5 +1,4 @@
 using NaughtyAttributes;
-using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -30,7 +29,10 @@ public class ErrorSpawner : MonoBehaviour
     ObjectPool<ErrorWindowItem> _pool;
     //readonly Queue<GameObject> _active = new Queue<GameObject>();
     readonly LinkedList<ErrorWindowItem> _active = new LinkedList<ErrorWindowItem>(); //Linkedlist is used as it can store its own node for cheap search and it keeps the order of insertion
-
+    private void OnEnable()
+    {
+        EventManager.AddListener<ErrorWindowEvent>(OnErrorEvent);
+    }
     private void Awake()
     {
         if( _pool == null )
@@ -69,12 +71,17 @@ public class ErrorSpawner : MonoBehaviour
         Destroy(window);
     }
 
+    void OnErrorEvent(ErrorWindowEvent e)
+    {
+        StartSpawning();
+    }
     [Button]
     async Task StartSpawning()
     {
         Score = 0;
         //StartCoroutine(SpawnWindows());
         await SpawnWindowsAsync(_interval, _duration, _canvasRect);
+        //Send score to ui and to reward factory for better item 
         CloseRemaining();
     }
     public async Awaitable SpawnWindowsAsync(float interval,float duration, RectTransform canvas, bool decreaseInterval = false)

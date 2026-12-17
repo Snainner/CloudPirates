@@ -1,18 +1,18 @@
-using UnityEngine;
-using UnityEditor;
+//using UnityEngine;
+//using UnityEditor;
 
-[CustomEditor(typeof(CloudTextureBuilder))]
-public class TextureGenEditor : Editor
-{
-    public override void OnInspectorGUI()
-    {
-        CloudTextureBuilder builder = (CloudTextureBuilder)target;
+//[CustomEditor(typeof(CloudTextureBuilder))]
+//public class TextureGenEditor : Editor
+//{
+//    public override void OnInspectorGUI()
+//    {
+//        CloudTextureBuilder builder = (CloudTextureBuilder)target;
         
-        DrawDefaultInspector();
+//        DrawDefaultInspector();
         
-        if(GUILayout.Button("Generate"))
-        {
-            builder.GenerateTexture();
-        }
-    }
-}
+//        if(GUILayout.Button("Generate"))
+//        {
+//            builder.GenerateTexture();
+//        }
+//    }
+//}

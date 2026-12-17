@@ -72,7 +72,7 @@ public class Enemy : MonoBehaviour
 
     [Header("Object Pool")]    //Making it static makes it shared across all instances of the class
     public static readonly List<Enemy> Active = new();
-    public System.Action<Enemy> ReturnToPool;
+    public Action<Enemy> ReturnToPool;
 
     private void Awake()
     {

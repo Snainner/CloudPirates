@@ -8,13 +8,15 @@ public class GameManager : MonoBehaviour
    //public AdvancedPlaneController PlaneController { get; private set; }
     public ScoreManager ScoreManager{ get; private set; }
 
-    [SerializeField]
-    GameObject _enemy;
+    EnemyManager _enemy;
     public bool InGame = false;
+
+    float _waveTimer = 30f;
+    
     
     private void Awake()
     {
-        _enemy.SetActive(false);
+        
         if(Instance == null)
         {
             Instance = this;
@@ -37,6 +39,7 @@ public class GameManager : MonoBehaviour
             Debug.Log("GameManager: Score manager not found on manager component");
         }
 
+        _enemy = GetComponent<EnemyManager>();
     }
 
     public void StartEnemyTimer()
@@ -47,8 +50,8 @@ public class GameManager : MonoBehaviour
 
     public IEnumerator ActivateEnemyTimer()
     {
-        yield return new WaitForSeconds(30f);
-        _enemy.SetActive(true);
+        yield return new WaitForSeconds(_waveTimer);
+        _enemy.SpawnWave();
     }
 
 }
