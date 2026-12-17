@@ -27,7 +27,9 @@ public class DamageReceiver : MonoBehaviour, IDamagable
         }
         if(_health.IsDead) 
             return;
+
         OnDamage?.Invoke(damage);
         _health.ApplyDamage(damage.Amount);
+        Debug.Log("DamageReceiver: Damage Taken");
     }
 }

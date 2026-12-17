@@ -1,17 +1,22 @@
 
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 
 [RequireComponent(typeof(AudioSource))]
 public class Enemy : MonoBehaviour
 {
-    GunItem _gun;
-    Health _health;
     [SerializeField]
     EngineAudio _engineAudio;
     AudioSource _audioSource;
-    
+
+    [SerializeField]
+    ParticleSystem _explosion;
+
+    GunItem _gun;
+    Health _health;
+
     AdvancedPlaneController _player;
     BoxCollider _boxCollider;
     LayerMask _playerMask;
@@ -65,13 +70,10 @@ public class Enemy : MonoBehaviour
     float _currentSpeed;
     static float NormalizeAngle(float angle) => angle > 180f ? angle - 360f : angle;
 
+    [Header("Object Pool")]    //Making it static makes it shared across all instances of the class
+    public static readonly List<Enemy> Active = new();
+    public System.Action<Enemy> ReturnToPool;
 
-    [SerializeField]
-    ParticleSystem _explosion;
-    //[SerializeField]
-    //float _attackRadius = 15f;
-    //[SerializeField]
-    //float _predictionModifier;
     private void Awake()
     {
         _shootCollider = GetComponentInChildren<ShootingSight>();
@@ -100,6 +102,8 @@ public class Enemy : MonoBehaviour
 
     private void OnEnable()
     {
+        Active.Add(this);
+        
         _shootCollider.OnTrigger += OnChildTrigger;
         _health.OnDeath += OnDeath;
         _engineAudio.StartEngineSound(_audioSource);
@@ -109,6 +113,8 @@ public class Enemy : MonoBehaviour
         _shootCollider.OnTrigger -= OnChildTrigger;
         _health.OnDeath -= OnDeath;
         _engineAudio.StopEngineSound(_audioSource);
+
+        Active.Remove(this);
     }
 
     void BetterFlyTo(Vector3 target, float targetSpeed)
@@ -187,19 +193,21 @@ public class Enemy : MonoBehaviour
         return _speed;
     }
 
-
     void OnChildTrigger()
     {
         _gun.AutomaticFire(_shootCollider.IsAttacking);
     }
-
-    
+    public void ResetEnemy()
+    {
+        _health.ResetHealth();
+    }
     void OnDeath()
     {
         var fx = Instantiate(_explosion, transform.position, Quaternion.identity);
         fx.Play();
         Destroy(fx.gameObject, fx.main.duration);
-        Destroy(gameObject);
+        ReturnToPool?.Invoke(this);
+        //Destroy(gameObject);
     }
 
     public void ApplySettings(EnemySettings settings)

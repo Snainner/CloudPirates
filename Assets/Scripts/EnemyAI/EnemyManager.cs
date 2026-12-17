@@ -15,17 +15,35 @@ public class EnemyManager : MonoBehaviour
     int _spawnPoints = 5;
 
     List<Vector3> _spawns = new List<Vector3>();
+
+    EnemyPool _pool;
     //Set an enemy timer
     //After timer runs out 
 
     //Ch
-
+    private void Awake()
+    {
+        _pool = CreatePool();
+    }
+    EnemyPool CreatePool()
+    {
+        if( _pool != null )
+        {
+            Debug.Log("EnemyManager: Pool already exists");
+            return _pool;
+        }
+        var pool = new EnemyPool();
+        pool.InitPool(_enemyPrefab);
+        
+        return pool;
+    }
 
     [Button]
-    public void SpawnEnemy()
+    public void Spawn()
     {
         var spawn = GetSpawnLocation();
-        Instantiate(_enemyPrefab,spawn, Quaternion.identity);
+        _pool.SpawnEnemy(spawn, Quaternion.identity);
+        //Instantiate(_enemyPrefab,spawn, Quaternion.identity);
     }
 
     void ShowSpawnPoint()

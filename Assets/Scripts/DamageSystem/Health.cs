@@ -46,6 +46,10 @@ public class Health : Upgradable
         _regenPerSecond = perSecond;
         _hasRegen = perSecond > 1f;
     }
+    public void ResetHealth()
+    {
+        CurrentHP = _maxHP;
+    }
     public void ApplyDamage(int amount)
     {
         if (IsDead)
