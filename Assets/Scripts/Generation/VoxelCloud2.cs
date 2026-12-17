@@ -1,5 +1,7 @@
+using System.Text.RegularExpressions;
 using Unity.Mathematics;
 using UnityEngine;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class VoxelCloud2 : MonoBehaviour
 {
@@ -37,8 +39,7 @@ public class VoxelCloud2 : MonoBehaviour
     {
         if (_cells == null)
             return;
-        if (PlayerInBounds())
-            Capture();
+
 
         for (int b = 0; b < _batches.Length; b++)
         {
@@ -82,7 +83,7 @@ public class VoxelCloud2 : MonoBehaviour
                     _cells[CellIndex(x, y, z)] = falloff + (n - .5f) * .8f > .2f;
                 }
 
-        //One time full surface pass
+        //One time full surface pass to check if cell is visible 
         for(int x = 0; x < _size.x;x++)
             for(int y = 0; y < _size.y;y++)
                 for(int z =0; z < _size.z; z++)
@@ -118,57 +119,6 @@ public class VoxelCloud2 : MonoBehaviour
             _slotOf[movedCell] = slot;
         }
         _slotOf[cellIndex] = -1;
-    }
-
-    void Capture()
-    {
-        Vector3 local = transform.InverseTransformPoint(_player.position) / VoxelSize;
-        int radius = Mathf.CeilToInt(CaptureRadius / VoxelSize);
-        float rCells = CaptureRadius / VoxelSize;
-       
-        //To prevent having to calculate a the sqr root each to get the distance, the sqr gets calculated once and used each time
-        float rSqrt = rCells * rCells; 
-        
-        int cx = Mathf.FloorToInt(local.x), cy = Mathf.FloorToInt(local.y), cz = Mathf.FloorToInt(local.z);
-        int captured = 0;
-
-        for(int x = Mathf.Max(0, cx - radius); x <= Mathf.Min(_size.x -1, cx + radius);  x++)
-            for(int y = Mathf.Max(0, cy - radius); y <= Mathf.Min(_size.y -1, cy + radius); y++)
-                for(int z = Mathf.Max(0, cz - radius); z <= Mathf.Min(_size.z -1, cz + radius); z++)
-                {
-                    int i = CellIndex(x, y, z);
-                    if (!_cells[i])
-                        continue;
-
-                    var center = new Vector3(x + .5f, y + .5f, z + .5f);
-                    if ((center - local).sqrMagnitude > rSqrt)
-                        continue;
-
-                    _cells[i] = false; 
-                    RemoveInstance(i);
-                    captured++;
-
-                    //Check if neighbouring cells are now visible
-                    foreach(var d in Dirs)
-                    {
-                        int nx = x + d.x, ny = y +d.y, nz = z + d.z;
-                        if(Solid(nx, ny,nz) && _slotOf[CellIndex(nx,ny,nz)] == -1)
-                            AddInstance(nx,ny, nz); 
-                    }
-                }
-
-        if(captured > 0)
-        {
-            Captured += captured;
-            EventManager.Broadcast(Events.CaptureEvent);
-        }
-    }
-
-    bool PlayerInBounds()
-    {
-        Vector3 local = transform.InverseTransformPoint(_player.position) / VoxelSize;
-        float m = CaptureRadius / VoxelSize;
-        return local.x > -m && local.y > -m && local.z > -m &&local.x < _size.x +m && local.y < _size.y + m && local.z < _size.z +m;
     }
 
     bool IsSurface(int x, int y, int z)

@@ -19,6 +19,10 @@ public class CloudManager : MonoBehaviour
     int _cloudAmount = 100;
     public float VoxelSize = 1f;
     [SerializeField]
+    float _falloffStrength = .8f;
+    [SerializeField]
+    float _falloffThreshold = .2f;
+    [SerializeField]
     Vector3Int _minCloudSize = new Vector3Int(20, 8, 20);
     [SerializeField]
     Vector3Int _maxCloudSize = new Vector3Int(40, 16, 40);
@@ -37,11 +41,10 @@ public class CloudManager : MonoBehaviour
     bool _isFlushing;
     readonly Dictionary<Vector3Int, CloudChunk> _chunks = new Dictionary<Vector3Int, CloudChunk>();
     public Dictionary<Vector3Int, CloudChunk> Chunks { get { return _chunks; } }
-    CancellationTokenSource Cts;
 
 
-    public void SetChunks(Dictionary<Vector3Int, CloudChunk> value)
-    { SetChunks(_chunks); }
+    //public void SetChunks(Dictionary<Vector3Int, CloudChunk> value)
+    //{ SetChunks(_chunks); }
     readonly Queue<CloudChunk> _dirtyChunks = new Queue<CloudChunk>();
 
     static int _shift = VoxelConstants.Shift;
@@ -56,7 +59,7 @@ public class CloudManager : MonoBehaviour
         }
         else
         {
-            Destroy(Instance);
+            Destroy(gameObject);
             return;
         }
 
@@ -67,7 +70,7 @@ public class CloudManager : MonoBehaviour
     {
         //_player = GameManager.Instance.Player.transform;
         SpawnClouds();
-        FlushQueueRoutine(1000);
+        StartCoroutine(FlushQueueRoutine(1000));
     }
     private void Update()
     {
@@ -152,7 +155,7 @@ public class CloudManager : MonoBehaviour
                     float n = Mathf.PerlinNoise(x * .15f + seed, z * .15f + seed) * .5f
                             + Mathf.PerlinNoise(y * .2f + 50f + seed, x * .2f + seed) * .5f;
 
-                    if (falloff + (n - .5f) * .8f > .2f)
+                    if (falloff + (n - .5f) * _falloffStrength > _falloffThreshold)
                         cells.Add(new Vector3Int(x, y, z));
                 }
 

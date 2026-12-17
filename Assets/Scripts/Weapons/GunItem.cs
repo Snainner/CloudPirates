@@ -54,10 +54,17 @@ public class GunItem : Upgradable
         RefreshDamageData();
     }
     [Button]
-    void Shoot()
+    void Shoot(Vector3? targetDir = null)
     {
         Vector3 rayOrigin = _muzzleLoc.position;
-        Vector3 rayDir = _muzzleLoc.transform.forward;
+        Vector3 rayDir = Vector3.zero;
+
+        if (targetDir != null)
+            rayDir = targetDir.Value;
+        else 
+            rayDir = _muzzleLoc.transform.forward;
+
+
 
         bool rayHit = Physics.Raycast(rayOrigin, rayDir, out RaycastHit hit, RayDist, DamagableMask);
         Vector3 endPoint = rayOrigin + (rayDir * _maxTracerDist); //Tracer endpoint if it didn't hit anything
@@ -95,16 +102,17 @@ public class GunItem : Upgradable
         if (hit.collider.TryGetComponent(out IDamagable damagable))
         {
             damagable.TakeDamage(_damageData);
+            Debug.Log("GunItem: Collider has IDamagable component");
         }
     }
-    public void AutomaticFire(bool isFiring)
+    public void AutomaticFire(bool isFiring, Vector3? target = null)
     {
         if(isFiring)
         {
             if(Time.time - _lastFired > 1 / FireRate.Value)
             {
                 _lastFired = Time.time;
-                Shoot();
+                Shoot(target);
                 
             }
         }

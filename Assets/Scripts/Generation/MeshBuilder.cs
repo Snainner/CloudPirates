@@ -4,6 +4,10 @@ using UnityEngine;
 
 public static class MeshBuilder 
 {
+    static readonly Vector3Int[] _directions = VoxelConstants.Dirs;
+    static readonly Vector3[][] _faceCorners = VoxelConstants.CubeFaceCorners;
+    static readonly Vector3[] _normalDirs = VoxelConstants.Normals;
+
     static readonly List<Vector3> _verts = new List<Vector3>(4096);
     static readonly List<Vector3> _normals = new List<Vector3>(4096);
     static readonly List<int> _tris = new List<int>(8192);
@@ -23,17 +27,19 @@ public static class MeshBuilder
                     var local = new Vector3(lx, ly, lz);
                     for (int f = 0; f < 6; f++)
                     {
-                        var dir = VoxelConstants.Dirs[f];
+                        var dir = _directions[f];
                         //Continue when true as face is hidden 
                         if (neighbourSolid(chunk, lx + dir.x, ly +dir.y, lz + dir.z))
                                 continue;
                         
                         int start = _verts.Count;
-                        var corners = VoxelConstants.FaceCorners[f];
+                        var corners = _faceCorners[f];
+                        var normal = _normalDirs[f]; 
+
                         for(int k = 0; k < 4;  k++)
                         {
                             _verts.Add((local + corners[k]) * voxelSize);
-                            _normals.Add(new Vector3(dir.x, dir.y, dir.z));
+                            _normals.Add(normal);
                         }
                         _tris.Add(start); _tris.Add(start + 1); _tris.Add(start + 2);
                         _tris.Add(start); _tris.Add(start + 2); _tris.Add(start + 3);

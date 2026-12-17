@@ -6,6 +6,7 @@ public class PlayerManager : MonoBehaviour
     PlayerSettings _settings;
     public PlayerSettings Settings { get { return _settings; }}
 
+    Camera _mainCam;
     GameObject _planeGo;
     GameObject _gunGo;
     GameObject _camGo;
@@ -16,6 +17,7 @@ public class PlayerManager : MonoBehaviour
     GunItem _gun;
     FollowCam _followCam;
     CaptureClouds _captureClouds;
+    PlaneCrosshair _crossHair;
     
     //Rigidbody _rb;
     public AdvancedPlaneController Plane { get; private set; }
@@ -24,6 +26,7 @@ public class PlayerManager : MonoBehaviour
 
     private void Awake()
     {
+        _mainCam = Camera.main;
         Plane = GetComponentInChildren<AdvancedPlaneController>();
         _followCam = GetComponentInChildren<FollowCam>();
         _gun = GetComponentInChildren<GunItem>();
@@ -34,6 +37,7 @@ public class PlayerManager : MonoBehaviour
         _planeInput = Plane.Input;
         //_rb = _planeGo.GetComponent<Rigidbody>();
         
+        _crossHair = _planeGo.GetComponent<PlaneCrosshair>();
         _gunGo = _gun.gameObject;
         _camGo = _followCam.gameObject;
         _playerCompGo = Health.gameObject;
@@ -61,10 +65,15 @@ public class PlayerManager : MonoBehaviour
     }
     private void Update()
     {
-        //Remove gun input from the plane controller
         Plane.HandleInput();
-        FireGun();
-        _captureClouds.Capture(Plane.transform.position);
+
+        //Update plane crosshair and pass in target to FireGun when it has one
+        _crossHair.UpdateCrosshair(_mainCam);
+
+        FireGun(_crossHair.GetFireDirection());
+       
+
+            _captureClouds.Capture(Plane.transform.position);
     }
     private void FixedUpdate()
     {
@@ -91,9 +100,9 @@ public class PlayerManager : MonoBehaviour
     {
         UIManager.Instance.CreditCanvas.SetActive(true);
     }
-    void FireGun()
+    void FireGun(Vector3? target = null)
     {
-        _gun.AutomaticFire(_planeInput.IsShooting);
+        _gun.AutomaticFire(_planeInput.IsShooting, target);
     }
 
 }

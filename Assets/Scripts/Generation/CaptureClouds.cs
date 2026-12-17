@@ -22,22 +22,16 @@ public class CaptureClouds : Upgradable
         _cManager = CloudManager.Instance;
         _chunks = _cManager.Chunks;
         _voxelSize = _cManager.VoxelSize;
-
-        //_player = GameManager.Instance.Player.Plane.transform;
     }
-    //private void Update()
-    //{
-    //    Capture();
-    //}
 
     public void Capture(Vector3 playerPosition)
     {
         Vector3 p = _cManager.transform.InverseTransformPoint(playerPosition) / _voxelSize;
-        float r = _captureRadius.Value / _voxelSize;
-        float rSqr = r * r;
+        float radius = _captureRadius.Value / _voxelSize;
+        float rSqr = radius * radius;
 
-        Vector3Int min = Vector3Int.FloorToInt(p - Vector3.one * r);
-        Vector3Int max = Vector3Int.FloorToInt(p + Vector3.one * r);
+        Vector3Int min = Vector3Int.FloorToInt(p - Vector3.one * radius);
+        Vector3Int max = Vector3Int.FloorToInt(p + Vector3.one * radius);
 
         int grabbed = 0;
 
