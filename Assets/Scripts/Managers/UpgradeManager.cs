@@ -2,14 +2,12 @@ using NaughtyAttributes;
 using System.Collections.Generic;
 using UnityEngine;
 
-
-
 public class UpgradeManager : MonoBehaviour
 {
     public int Level;
     
-    AdvancedPlaneController _plane;
-    GunItem _gun;
+    //AdvancedPlaneController _plane;
+    //GunItem _gun;
 
     //UpgradeData[] _upgrades => new UpgradeData[3];
     List<(UpgradeData, Component)> _upgradePool;

@@ -15,10 +15,13 @@ public class HUDManager : MonoBehaviour
     Slider _healthBar;
     [SerializeField]
     Slider _xpBar;
+    [SerializeField]
+    TextMeshProUGUI _scoreText;
+    [SerializeField]
+    TextMeshProUGUI _levelText;
     int _requiredScore;
     float _healthBarMax;
     float _xpBarMax;
-    int _maxScore;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -49,12 +52,14 @@ public class HUDManager : MonoBehaviour
     void OnLevelUpEvent(LevelUpEvent e)
     {
         _xpBar.value = 0;
+        SetLevelText(e.Level);
         _requiredScore = e.RequiredScore;
     }
+    void SetLevelText(int level) => _levelText.text = $"{level}";
     void SetCaptureScore(int score)
     {
         SetXpBar(score, _requiredScore);
-        //SetScoreText(scorePerc);
+        _scoreText.text = AppendScore(score, _requiredScore);
     }
     void InitSlider()
     {
@@ -63,6 +68,7 @@ public class HUDManager : MonoBehaviour
         _xpBarMax = _xpBar.maxValue;
         _xpBar.value = 0;
         _requiredScore = ScoreManager.BaseXp;
+        _scoreText.text = AppendScore(0, _requiredScore);
 
     }
     void SetHealth(int currentHealth, int maxHP)
@@ -87,5 +93,14 @@ public class HUDManager : MonoBehaviour
             return 0;
             
         return Mathf.Ceil(current * sliderMax + max -1) / max;
+    }
+
+    string AppendScore(int currentScore, int requiredScore)
+    {
+        //if (currentScore <= 0)
+        //    return "0%";
+
+        //float scorePerc = currentScore / requiredScore * 100;
+        return $"{currentScore} / {requiredScore} ";
     }
 }

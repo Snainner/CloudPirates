@@ -22,7 +22,7 @@ public class UpgradeUI : MonoBehaviour
        _applyButton = GetComponentInChildren<Button>();
         _toggleGroup = GetComponentInChildren<ToggleGroup>();
         if (_toggleGroup == null)
-            Debug.Log("No toggle group found");
+            Debug.Log("<red>UpgradeUI: No toggle group found</red>");
         
         if(TryCreateToggles(_toggleCount))
             UpgradeMenu.SetActive(false);
@@ -56,6 +56,7 @@ public class UpgradeUI : MonoBehaviour
             return true;
         }
         _toggles = new List<(Toggle, Text)>();
+
         for (int i = 0; i < toggleCount; i++)
         {
             var toggle = Instantiate(TogglePrefab, _selectionContainer);
