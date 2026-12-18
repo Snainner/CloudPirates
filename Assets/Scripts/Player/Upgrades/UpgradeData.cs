@@ -22,6 +22,7 @@ public abstract class UpgradeData
     public abstract void Roll();
     public abstract string Preview { get; }
     public abstract void Apply(Component target);
+    public abstract void AddBonusPercentage(float bonusPercentage);
 }
 
 public class UpgradeData<TComp> : UpgradeData where TComp : Component 
@@ -45,7 +46,10 @@ public class UpgradeData<TComp> : UpgradeData where TComp : Component
     public override void Roll() => rolled = UnityEngine.Random.Range(minPercent, maxPercent);
 
     public override string Preview => $"{Name} +{rolled:0.#}%";
-
+    public override void AddBonusPercentage(float bonusPercentage)
+    {
+        rolled += bonusPercentage;
+    }
     public override void Apply(Component target)
     {
         var comp = (TComp)target;

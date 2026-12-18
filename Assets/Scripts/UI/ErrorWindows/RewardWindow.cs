@@ -5,15 +5,19 @@ using UnityEngine.UI;
 public class RewardWindow : MonoBehaviour
 {
     [SerializeField]
-    TextMeshProUGUI _modifierText;
+    RectTransform _scorePanel;
     [SerializeField]
     TextMeshProUGUI _scoreText;
+    [SerializeField]
+    TextMeshProUGUI _bonusText;
+    [SerializeField]
+    TextMeshProUGUI _rewardText;
     [SerializeField]
     Button _closeButton;
 
     private void OnEnable()
     {
-        _closeButton.onClick.AddListener(() => gameObject.SetActive(false));
+        _closeButton.onClick.AddListener(OnClose);
     }
 
     private void OnDisable()
@@ -21,7 +25,19 @@ public class RewardWindow : MonoBehaviour
         _closeButton.onClick.RemoveAllListeners();
     }
 
-    public void SetModText(string  modifierText) => _modifierText.text = modifierText;
-    public void SetScoreText(string scoreText) => _scoreText.text = scoreText;
+    void OnClose()
+    {
+        _scorePanel.gameObject.SetActive(false);
+       // gameObject.SetActive(false);
+        GameManager.Instance.ReleasePause();
+    }
+    public void Init(int score, string reward, float bonus)
+    {
+        _scoreText.text = "Windows Clicked: " + score;
+        _bonusText.text = "Bonus Percentage: " + bonus.ToString("F1")+ "%";
+        _scoreText.text = "Reward: " + reward;
+    }
+    //public void SetModText(string  bonus) => _bonusText.text = bonus;
+    //public void SetScoreText(string scoreText) => _scoreText.text = scoreText;
 
 }

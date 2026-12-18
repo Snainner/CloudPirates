@@ -24,14 +24,14 @@ public class ErrorSpawner : MonoBehaviour
     [SerializeField]
     float _screenMargin = 0.8f;
 
-    public int Score { get; private set; }
+    public int Score;
 
     ObjectPool<ErrorWindowItem> _pool;
     //readonly Queue<GameObject> _active = new Queue<GameObject>();
     readonly LinkedList<ErrorWindowItem> _active = new LinkedList<ErrorWindowItem>(); //Linkedlist is used as it can store its own node for cheap search and it keeps the order of insertion
     private void OnEnable()
     {
-        EventManager.AddListener<ErrorWindowEvent>(OnErrorEvent);
+        //EventManager.AddListener<ErrorWindowEvent>(OnErrorEvent);
     }
     private void Awake()
     {
@@ -71,18 +71,26 @@ public class ErrorSpawner : MonoBehaviour
         Destroy(window);
     }
 
-    void OnErrorEvent(ErrorWindowEvent e)
-    {
-        StartSpawning();
-    }
+    //void OnErrorEvent(ErrorWindowEvent e)
+    //{
+    //    //ChangeCursorState(true);
+    //    StartSpawningDebug();
+    //}
     [Button]
-    async Task StartSpawning()
+    public async void StartSpawningDebug()
     {
         Score = 0;
         //StartCoroutine(SpawnWindows());
         await SpawnWindowsAsync(_interval, _duration, _canvasRect);
         //Send score to ui and to reward factory for better item 
         CloseRemaining();
+        //ChangeCursorState(false);
+    }
+    
+    public async Task SpawnEvent()
+    {
+        await SpawnWindowsAsync(_interval, _duration, _canvasRect);
+        CloseRemaining() ;
     }
     public async Awaitable SpawnWindowsAsync(float interval,float duration, RectTransform canvas, bool decreaseInterval = false)
     {
@@ -123,13 +131,28 @@ public class ErrorSpawner : MonoBehaviour
     }
     public void Close(ErrorWindowItem window)
     {
-        Score++;
+        //Score++;
         Debug.Log(Score);
         if (window == null)
             return;
         _active.Remove(window);
         window.node = null;
         _pool.Release(window);
+    }
+
+    void ChangeCursorState(bool enable)
+    {
+        if(enable)
+        {
+            Cursor.lockState = CursorLockMode.Confined;
+            Cursor.visible = true;
+            return;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
     }
 }
 

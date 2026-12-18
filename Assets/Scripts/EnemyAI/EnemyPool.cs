@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -9,34 +10,48 @@ public class EnemyPool : MonoBehaviour
     int _defaultCapacity = 20;
     [SerializeField]
     int _maxCapacity = 50;
-    ObjectPool<Enemy> _pool;
-    
-    public void InitPool(GameObject prefab)
+    ObjectPool<Enemy> _objPool;
+    List<Enemy> _active;
+
+    public List<Enemy> Active => _active; 
+
+    public ObjectPool<Enemy> InitPool(GameObject prefab)
     {
         _enemyPrefab = prefab;
-        if (_pool != null)
+        _active = new List<Enemy>();
+        if (_objPool != null)
         {
             Debug.Log("EnemyPool: pool already exists");
-            return;
+            return _objPool;
         }
-
-        _pool = new ObjectPool<Enemy>(InstantiateEnemy, OnGetEnemy, OnReleaseEnemy, OnDestroyEnemy, defaultCapacity: _defaultCapacity, maxSize: _maxCapacity);
+        _objPool = new ObjectPool<Enemy>(InstantiateEnemy, OnGetEnemy, OnReleaseEnemy, OnDestroyEnemy, defaultCapacity: _defaultCapacity, maxSize: _maxCapacity);
+        return _objPool;
     }
-    void OnGetEnemy(Enemy e) => e.gameObject.SetActive(true);
-    void OnReleaseEnemy(Enemy e) => e.gameObject.SetActive(false);
+    void OnGetEnemy(Enemy e)
+    {
+        e.gameObject.SetActive(true);
+        _active.Add(e);
+    }
+
+    void OnReleaseEnemy(Enemy e) 
+    {
+         e.gameObject.SetActive(false);
+        _active.Remove(e);
+    }
     void OnDestroyEnemy(Enemy e) => Destroy(e.gameObject);
     Enemy InstantiateEnemy()
     {
         GameObject go = Instantiate(_enemyPrefab);
         Enemy ai = go.GetComponent<Enemy>();
-        ai.ReturnToPool = _pool.Release;
+        ai.ReturnToPool = _objPool.Release;
         
         return ai;
     }
 
     public Enemy SpawnEnemy(Vector3 pos, Quaternion rot)
     {
-        var e = _pool.Get();
+        var e = _objPool.Get();
+        _active.Add(e);
         e.transform.SetPositionAndRotation(pos, rot);
         e.ResetEnemy();
         return e;

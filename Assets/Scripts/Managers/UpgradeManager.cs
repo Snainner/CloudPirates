@@ -54,29 +54,39 @@ public class UpgradeManager : MonoBehaviour
         if (UIManager.Instance.IsUpgradeUIActive)
             return;
 
-        _currentPicks.Clear();
-        _currentPicks = UpgradeFactory.RollUpgrades(_upgradePool,_selectionCount );
-
-        //Send data to UI 
-        //Trigger UI'
-        if(_currentPicks.Count < 2 )
-        {
-            Debug.Log("UpgradeManager: Current pick pool is less then 2");
-            return;
-        }
-        string[] previews = new string[_selectionCount];
-        previews[0] = _currentPicks[0].Item1.Preview; previews[1] = _currentPicks[1].Item1.Preview; previews[2] = _currentPicks[2].Item1.Preview;
+        string[] previews = PickRandomUpgrades();
 
 
         EventManager.Broadcast(new UpgradeUIEvent { UpgradePreviews = previews });
     }
+    public string[] PickRandomUpgrades()
+    {
+        _currentPicks.Clear();
+        _currentPicks = UpgradeFactory.RollUpgrades(_upgradePool, _selectionCount);
 
+        //Send data to UI 
+        //Trigger UI'
+        if (_currentPicks.Count < 2)
+        {
+            Debug.Log("UpgradeManager: Current pick pool is less then 2");
+            return null;
+        }
+        string[] previews = new string[_selectionCount];
+        previews[0] = _currentPicks[0].Item1.Preview; previews[1] = _currentPicks[1].Item1.Preview; previews[2] = _currentPicks[2].Item1.Preview;
+
+        return previews;
+    }
+
+    public void AddBonusToUpgrade(int index, float bonusPercentage)
+    {
+        _currentPicks[index].Item1.AddBonusPercentage(bonusPercentage);
+    }
     void OnApplyUpgradeEvent(ApplyUpgradeEvent e)
     {
         
-        ApplyChosenUpgrade(e.ChosenUpgrade);
+        ApplyUpgrade(e.ChosenUpgrade);
     }
-    void ApplyChosenUpgrade(int index)
+    public void ApplyUpgrade(int index)
     {
         var chosen = _currentPicks[index];
         Debug.Log($"Applying {chosen.Item1.Preview}");

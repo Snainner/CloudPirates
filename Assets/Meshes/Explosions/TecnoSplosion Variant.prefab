@@ -53,6 +53,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6435153856792443844, guid: 7d78b4609794f2d47bde73edd14620fc, type: 3}
+      propertyPath: lengthInSec
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6435153856792443844, guid: 7d78b4609794f2d47bde73edd14620fc, type: 3}
       propertyPath: InitialModule.startSize.minScalar
       value: 1.5
       objectReference: {fileID: 0}
@@ -61,20 +65,40 @@ PrefabInstance:
       value: -0.02
       objectReference: {fileID: 0}
     - target: {fileID: 6435153856792443844, guid: 7d78b4609794f2d47bde73edd14620fc, type: 3}
+      propertyPath: InitialModule.startLifetime.minScalar
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6435153856792443844, guid: 7d78b4609794f2d47bde73edd14620fc, type: 3}
       propertyPath: CustomDataModule.vector0_1.maxCurve.m_Curve.Array.size
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6435153856792443844, guid: 7d78b4609794f2d47bde73edd14620fc, type: 3}
+      propertyPath: EmissionModule.m_Bursts.Array.data[0].countCurve.scalar
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6435153856792443844, guid: 7d78b4609794f2d47bde73edd14620fc, type: 3}
       propertyPath: CustomDataModule.vector0_0.maxCurve.m_Curve.Array.data[1].time
       value: 0.029318243
       objectReference: {fileID: 0}
     - target: {fileID: 6435153856792443844, guid: 7d78b4609794f2d47bde73edd14620fc, type: 3}
+      propertyPath: CustomDataModule.vector0_0.maxCurve.m_Curve.Array.data[2].time
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6435153856792443844, guid: 7d78b4609794f2d47bde73edd14620fc, type: 3}
       propertyPath: CustomDataModule.vector0_1.maxCurve.m_Curve.Array.data[1].time
       value: 0.4223278
       objectReference: {fileID: 0}
     - target: {fileID: 6435153856792443844, guid: 7d78b4609794f2d47bde73edd14620fc, type: 3}
+      propertyPath: CustomDataModule.vector0_1.maxCurve.m_Curve.Array.data[2].time
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6435153856792443844, guid: 7d78b4609794f2d47bde73edd14620fc, type: 3}
       propertyPath: CustomDataModule.vector0_0.maxCurve.m_Curve.Array.data[1].value
       value: 0.14440623
+      objectReference: {fileID: 0}
+    - target: {fileID: 6435153856792443844, guid: 7d78b4609794f2d47bde73edd14620fc, type: 3}
+      propertyPath: CustomDataModule.vector0_0.maxCurve.m_Curve.Array.data[2].value
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6435153856792443844, guid: 7d78b4609794f2d47bde73edd14620fc, type: 3}
       propertyPath: CustomDataModule.vector0_1.maxCurve.m_Curve.Array.data[0].value
@@ -83,6 +107,10 @@ PrefabInstance:
     - target: {fileID: 6435153856792443844, guid: 7d78b4609794f2d47bde73edd14620fc, type: 3}
       propertyPath: CustomDataModule.vector0_1.maxCurve.m_Curve.Array.data[1].value
       value: 0.07218982
+      objectReference: {fileID: 0}
+    - target: {fileID: 6435153856792443844, guid: 7d78b4609794f2d47bde73edd14620fc, type: 3}
+      propertyPath: CustomDataModule.vector0_1.maxCurve.m_Curve.Array.data[2].value
+      value: 0.8531971
       objectReference: {fileID: 0}
     - target: {fileID: 6435153856792443844, guid: 7d78b4609794f2d47bde73edd14620fc, type: 3}
       propertyPath: CustomDataModule.vector0_0.maxCurve.m_Curve.Array.data[1].inSlope

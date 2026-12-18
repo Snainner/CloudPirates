@@ -19,6 +19,7 @@ public class PlayerManager : MonoBehaviour
     CaptureClouds _captureClouds;
     PlaneCrosshair _crossHair;
     UpgradeManager _upgradeManager;
+    public UpgradeManager Upgrader { get { return _upgradeManager; } }
     //Rigidbody _rb;
     public AdvancedPlaneController Plane { get; private set; }
     PlaneInput _planeInput;
@@ -67,6 +68,9 @@ public class PlayerManager : MonoBehaviour
     }
     private void Update()
     {
+        if (GameManager.Instance.IsPaused)
+            return;
+
         Plane.HandleInput();
         _crossHair.UpdateCrosshair(_mainCam);
 
@@ -79,6 +83,9 @@ public class PlayerManager : MonoBehaviour
     }
     private void FixedUpdate()
     {
+        if (GameManager.Instance.IsPaused)
+            return;
+
         Plane.ApplyInput();
         _followCam.Follow(_planeGo.transform, Plane.CurrentThrottle);
     }

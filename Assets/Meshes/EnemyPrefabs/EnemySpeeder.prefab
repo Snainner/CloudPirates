@@ -377,6 +377,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe780fba219296a4786662c0818fa15c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  _dropPrefab: {fileID: 9094653752405555513, guid: 04127396d3c5a9545a96368e391fb514, type: 3}
   _engineAudio: {fileID: 11400000, guid: 22a48205f885d564c8c121bbedcb5b7a, type: 2}
   _explosion: {fileID: 473824623613471919, guid: 48251a86200ce964da5772b779491487, type: 3}
   _damage: 10

@@ -153,7 +153,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Error
+  m_Text: Error.exe
 --- !u!1 &5962395959478322479
 GameObject:
   m_ObjectHideFlags: 0
@@ -357,8 +357,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 7, y: 20}
-  m_SizeDelta: {x: 400, y: 80}
+  m_AnchoredPosition: {x: 7, y: 17.746216}
+  m_SizeDelta: {x: 400, y: 84.5076}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2106865166955368433
 CanvasRenderer:
@@ -388,10 +388,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: "Traceback (most recent call last):\n\t- File \"c:\\programs\\windows32\\console.py\n\t-
+    File \"c:\\programs86\\GameEngine.ini , line 67 in ?\n\t- File \"c:\\programs\\windows32\\console.py\n\tSystemExit:
+    1"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2e52cea398ffe0849962b5aa07f99665, type: 2}
-  m_sharedMaterial: {fileID: 4457684669063742185, guid: 2e52cea398ffe0849962b5aa07f99665, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6d9e2431eea68804aa6ccdabae204169, type: 2}
+  m_sharedMaterial: {fileID: -6204637525843582813, guid: 6d9e2431eea68804aa6ccdabae204169, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -415,8 +417,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 18
-  m_fontSizeBase: 18
+  m_fontSize: 12
+  m_fontSizeBase: 12
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -501,6 +503,18 @@ PrefabInstance:
       value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 367375378199484089, guid: e808d3973b0966147aef2b9a0716b1f7, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 367375378199484089, guid: e808d3973b0966147aef2b9a0716b1f7, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 367375378199484089, guid: e808d3973b0966147aef2b9a0716b1f7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 367375378199484089, guid: e808d3973b0966147aef2b9a0716b1f7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -530,11 +544,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 367375378199484089, guid: e808d3973b0966147aef2b9a0716b1f7, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -85.3
+      value: -120
       objectReference: {fileID: 0}
     - target: {fileID: 367375378199484089, guid: e808d3973b0966147aef2b9a0716b1f7, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 27.7
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 367375378199484089, guid: e808d3973b0966147aef2b9a0716b1f7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -547,6 +561,10 @@ PrefabInstance:
     - target: {fileID: 367375378199484089, guid: e808d3973b0966147aef2b9a0716b1f7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 367375378199484089, guid: e808d3973b0966147aef2b9a0716b1f7, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6153356928873046605, guid: e808d3973b0966147aef2b9a0716b1f7, type: 3}
       propertyPath: m_Color.b

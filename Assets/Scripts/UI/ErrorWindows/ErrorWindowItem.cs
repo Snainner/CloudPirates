@@ -26,6 +26,7 @@ public class ErrorWindowItem : MonoBehaviour
     void CloseWindow()
     {
         //gameObject.SetActive(false);
+        _parent.Score++;
         _parent.Close(this);
     }
 }

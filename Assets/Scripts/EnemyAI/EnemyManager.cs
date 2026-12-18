@@ -1,5 +1,4 @@
-using NaughtyAttributes;
-using NUnit.Framework;
+﻿using NaughtyAttributes;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,32 +6,38 @@ public class EnemyManager : MonoBehaviour
 {
     [SerializeField]
     GameObject _enemyPrefab;
-    List<Enemy> _enemies;
-    Vector2Int _enemyCountRange;
+    //List<Enemy> _enemies;
+    //Vector2Int _enemyCountRange;
     [SerializeField]
     float _spawnDist = 20f;
     [SerializeField]    
-    int _spawnPoints = 5;
+    int _baseWaveCount = 3;
+    [SerializeField]
+    float _waveIncrease = 1.1f;
 
     List<Vector3> _spawns = new List<Vector3>();
 
     EnemyPool _pool;
-    int _playerLevel;
-    void OnLevelUp(LevelUpEvent e) =>  _playerLevel = e.Level;  
-
-    private void OnEnable()
-    {
-        EventManager.AddListener<LevelUpEvent>(OnLevelUp);
-    }
-
-    private void OnDisable()
-    {
-        EventManager.RemoveListener<LevelUpEvent>(OnLevelUp);
-    }
-
+    
     private void Awake()
     {
+    }
+    private void OnEnable()
+    {
         _pool = CreatePool();
+        if (_pool != null)
+            Debug.Log("pool aint null");
+    }
+    private  void FixedUpdate()
+    {
+        if (_pool == null || GameManager.Instance.IsPaused)
+            return;
+       
+        var active = _pool.Active;
+        for (int i = active.Count - 1; i >= 0; i--) //Iterating backwards to prevent issues with enemies dying mid for loop
+        {
+            active[i].EnemyFixedTick();
+        }
     }
     EnemyPool CreatePool()
     {
@@ -41,18 +46,20 @@ public class EnemyManager : MonoBehaviour
             Debug.Log("EnemyManager: Pool already exists");
             return _pool;
         }
-        var pool = new EnemyPool();
+        var pool = gameObject.AddComponent<EnemyPool>();
         pool.InitPool(_enemyPrefab);
         
         return pool;
     }
 
-    public void SpawnWave()
+    public async Awaitable SpawnWave(int wave)
     {
-        for (int i = 0; i < _spawnPoints; i++)
+        int count = WaveCalculator(wave);
+        for (int i = 0; i < count; i++)
         {
             var spawn = GetSpawnLocation();
             _pool.SpawnEnemy(spawn, Quaternion.identity);
+            await Awaitable.WaitForSecondsAsync(.2f);
         }
     }
     [Button]
@@ -60,14 +67,13 @@ public class EnemyManager : MonoBehaviour
     {
         var spawn = GetSpawnLocation();
         _pool.SpawnEnemy(spawn, Quaternion.identity);
-        //Instantiate(_enemyPrefab,spawn, Quaternion.identity);
     }
 
     [Button]
     void ShowSpawnPoint()
     {
         _spawns.Clear();
-        for (int i = 0; i < _spawnPoints; i++)
+        for (int i = 0; i < _baseWaveCount; i++)
         {
             _spawns.Add(GetSpawnLocation());
             Debug.Log($"EnemyManager: SpawnPos: {_spawns[i]}");
@@ -92,15 +98,23 @@ public class EnemyManager : MonoBehaviour
         return randomPos;
     }
 
-    private void OnDrawGizmos()
+    int WaveCalculator(int wave)
     {
-        Gizmos.color = Color.yellow;
-        if (_spawns.Count <= 0)
-            return;
+        //enemies = base count + (wave number − 1) × increase per wave;
+        if (wave <= 1)
+            return _baseWaveCount;
 
-        foreach(var s in _spawns )
-        {
-            Gizmos.DrawSphere(s, .4f);
-        }
+        return Mathf.CeilToInt(_baseWaveCount + (wave - 1) * _waveIncrease);
     }
+    //private void OnDrawGizmos()
+    //{
+    //    Gizmos.color = Color.yellow;
+    //    if (_spawns.Count <= 0)
+    //        return;
+
+    //    foreach(var s in _spawns )
+    //    {
+    //        Gizmos.DrawSphere(s, .4f);
+    //    }
+    //}
 }

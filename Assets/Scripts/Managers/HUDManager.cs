@@ -82,7 +82,6 @@ public class HUDManager : MonoBehaviour
         //Debug.Log($"SlidValue: {xpSlideValue} Req {requiredScore}Current {score}");
         _xpBar.value = (ConvertToSliderValue(score, requiredScore, _xpBarMax));
     }
-    [Button]
     void PopText(Transform text)
     {
         Tweens.TextPop(text);

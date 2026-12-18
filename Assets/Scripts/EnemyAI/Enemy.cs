@@ -8,6 +8,10 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     [SerializeField]
+    GameObject _dropPrefab;
+    float _dropChance = .1f;
+
+    [SerializeField]
     EngineAudio _engineAudio;
     AudioSource _audioSource;
 
@@ -73,6 +77,22 @@ public class Enemy : MonoBehaviour
     [Header("Object Pool")]    //Making it static makes it shared across all instances of the class
     public static readonly List<Enemy> Active = new();
     public Action<Enemy> ReturnToPool;
+    private void OnEnable()
+    {
+        Active.Add(this);
+
+        _shootCollider.OnTrigger += OnChildTrigger;
+        _health.OnDeath += OnDeath;
+        _engineAudio.StartEngineSound(_audioSource);
+    }
+    private void OnDisable()
+    {
+        _shootCollider.OnTrigger -= OnChildTrigger;
+        _health.OnDeath -= OnDeath;
+        _engineAudio.StopEngineSound(_audioSource);
+
+        Active.Remove(this);
+    }
 
     private void Awake()
     {
@@ -92,29 +112,14 @@ public class Enemy : MonoBehaviour
         _playerMask = LayerMask.GetMask("Player");
         _damageData = new DamageData(10, this);
     }
-    private void FixedUpdate()
+
+
+    public void EnemyFixedTick()
     {
         _gun.AutomaticFire(_shootCollider.IsAttacking);
         _currentSpeed = Speed(_player.transform.position);
         BetterFlyTo(_player.transform.position, _currentSpeed);
         _engineAudio.UpdateEngineSound(_audioSource, _currentSpeed, _maxSpeed, _minSpeed);
-    }
-
-    private void OnEnable()
-    {
-        Active.Add(this);
-        
-        _shootCollider.OnTrigger += OnChildTrigger;
-        _health.OnDeath += OnDeath;
-        _engineAudio.StartEngineSound(_audioSource);
-    }
-    private void OnDisable()
-    {
-        _shootCollider.OnTrigger -= OnChildTrigger;
-        _health.OnDeath -= OnDeath;
-        _engineAudio.StopEngineSound(_audioSource);
-
-        Active.Remove(this);
     }
 
     void BetterFlyTo(Vector3 target, float targetSpeed)
@@ -206,6 +211,12 @@ public class Enemy : MonoBehaviour
         var fx = Instantiate(_explosion, transform.position, Quaternion.identity);
         fx.Play();
         Destroy(fx.gameObject, fx.main.duration);
+
+        if (_dropPrefab != null && UnityEngine.Random.value < _dropChance)
+        {
+            Instantiate(_dropPrefab, transform.position, Quaternion.identity);
+        }
+
         ReturnToPool?.Invoke(this);
         //Destroy(gameObject);
     }

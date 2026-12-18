@@ -12,7 +12,7 @@ public class PickUp : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Player")
+        if (other.GetComponent<PlaneInput>())
         {
             //trigger error event
             EventManager.Broadcast(Events.ErrorWindowEvent);
